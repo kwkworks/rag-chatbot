@@ -170,7 +170,7 @@ export default function App() {
       </header>
 
       <div className="tabs">
-        <button className={tab === "demo" ? "on" : ""} onClick={() => setTab("demo")}>📼 녹화 데모<span className="hint"> · 바로 보기</span></button>
+        <button className={tab === "demo" ? "on" : ""} onClick={() => setTab("demo")}>📖 자주 묻는 질문<span className="hint"> · 서버 없이</span></button>
         <button className={tab === "live" ? "on" : ""} onClick={() => setTab("live")}>💬 직접 질문<span className="hint"> · 서버 필요</span></button>
       </div>
 
@@ -184,7 +184,7 @@ export default function App() {
             <button className="primary" onClick={ask} disabled={stage !== "idle" || !docs.length || !!embedding}>질문하기</button>
             <button onClick={() => abortRef.current?.abort()} disabled={stage !== "generating"}>중지</button>
           </div>
-          {!conn?.ok && <div className="muted ask-hint">먼저 아래 "서버 연결"에서 연결을 확인하세요. 서버가 없으면 위쪽 "녹화 데모" 탭을 보세요.</div>}
+          {!conn?.ok && <div className="muted ask-hint">먼저 아래 "서버 연결"에서 연결을 확인하세요. 서버가 없으면 위쪽 "자주 묻는 질문" 탭에서 저장된 답을 바로 볼 수 있습니다.</div>}
           <details className="settings" open={!conn?.ok}>
             <summary>
               서버 연결 <span className={conn?.ok ? "ok" : conn ? "bad" : "muted"}>{connLabel}</span>

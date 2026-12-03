@@ -8,7 +8,7 @@ interface DemoItem {
 }
 interface DemoData { recordedAt: string; model: string; embedModel: string; items: DemoItem[] }
 
-const TYPE_LABEL = { in: "자료에 있는 질문", edge: "경계 질문 (일부만 답할 수 있음)", out: "자료 밖 질문" } as const;
+const TYPE_LABEL = { in: "이용 방법 (자료에 있는 질문)", edge: "일부만 답할 수 있는 질문", out: "자료에 없는 질문 (거절하는지 확인)" } as const;
 
 // 미리 저장된 결과를 보여 주는 화면. 서버 없이 링크만으로 동작한다.
 export default function Demo() {
@@ -30,8 +30,8 @@ export default function Demo() {
   return (
     <>
       <div className="notice rec">
-        📼 <b>미리 저장된 결과입니다.</b> {data.recordedAt}에 로컬({data.model})에서 실제로 돌린 Q1~Q9의 답변·출처·판정을 그대로 보여 줍니다.
-        지금 새로 생성한 답이 아닙니다. 직접 질문하려면 "직접 질문" 탭을 쓰세요.
+        💡 <b>서버 없이 바로 볼 수 있는 자주 묻는 질문 9개</b>입니다. 질문을 누르면 답변·출처·자동 판정이 나옵니다.
+        {data.recordedAt}에 로컬({data.model})에서 미리 돌려 저장한 결과이며, 지금 새로 생성한 답은 아닙니다. 내 질문을 하려면 "직접 질문" 탭을 쓰세요.
       </div>
       <div className="qpicker">
         {(["in", "edge", "out"] as const).map((t) => (
