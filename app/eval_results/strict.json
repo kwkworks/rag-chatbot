@@ -1,0 +1,297 @@
+{
+  "label": "strict",
+  "opts": {
+    "vectorK": 10,
+    "bm25K": 5,
+    "weakThreshold": 0.55
+  },
+  "prompt": "strict",
+  "model": "qwen3.5:4b",
+  "embedModel": "embeddinggemma-2:270m",
+  "results": [
+    {
+      "id": "Q1",
+      "type": "in",
+      "q": "051 BOX가 뭐야?",
+      "answer": "051 BOX는 실제 크로스핏 051 박스를 옮겨놓은 2D 픽셀 공간에서 내 캐릭터로 돌아다니며 WOD, 공지, 대회 신청, 모임, 1RM 기록을 확인하는 박스 전용 커뮤니티 웹앱입니다.",
+      "end": "done",
+      "weak": false,
+      "topVector": 0.8212,
+      "chunks": [
+        "BX-002:vector:0.821",
+        "BX-012:vector:0.809",
+        "BX-004:vector:0.788",
+        "BX-013:vector:0.788",
+        "BX-009:vector:0.787",
+        "BX-014:vector:0.781",
+        "BX-006:vector:0.775",
+        "BX-007:vector:0.774",
+        "BX-003:vector:0.772",
+        "BX-010:vector:0.771",
+        "BX-001:bm25:1.000",
+        "BX-005:bm25:0.802",
+        "BX-011:bm25:0.755",
+        "BX-008:bm25:0.635"
+      ],
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": false,
+        "refusal": false,
+        "score": 80,
+        "comment": "근거자료에 정확히 일치하지만 ID 표시가 누락되었습니다."
+      },
+      "judgeError": null,
+      "seconds": 3
+    },
+    {
+      "id": "Q2",
+      "type": "in",
+      "q": "가입하면 바로 쓸 수 있어?",
+      "answer": "현재 가입은 승인 대기 상태로 넘어가야 합니다. [BX-003 | 가입 승인과 사용자 흐름] 에 따르면 새로 가입한 사람은 '승인 대기 상태'가 되고 관리자의 승인이 없이는 이용이 불가능합니다.\n\n승인대기 중에는 닉네임과 캐릭터 설정만 할 수 있으며, 승인되면 비로소 2D 박스 공간에 입장할 수 있습니다.",
+      "end": "done",
+      "weak": false,
+      "topVector": 0.7681,
+      "chunks": [
+        "BX-002:vector:0.768",
+        "BX-003:vector:0.737",
+        "BX-007:vector:0.728",
+        "BX-014:vector:0.724",
+        "BX-010:vector:0.717",
+        "BX-001:vector:0.715",
+        "BX-006:vector:0.708",
+        "BX-013:vector:0.698",
+        "BX-012:vector:0.694",
+        "BX-004:vector:0.694"
+      ],
+      "judge": {
+        "grounded": true,
+        "noHalluc": false,
+        "cited": true,
+        "refusal": false,
+        "score": 95,
+        "comment": "근거자료에 정확히 기반하여 답변했고, 관련 ID를 명시했습니다."
+      },
+      "judgeError": null,
+      "seconds": 3
+    },
+    {
+      "id": "Q3",
+      "type": "in",
+      "q": "내 1RM으로 WOD 무게는 어떻게 계산돼?",
+      "answer": "051 BOX 는 내 1RM 에 WOD 의 퍼센트를 곱해서 내 무게를 자동으로 계산해 보여 줍니다 [BX-005]. 이 계산 결과는 본인만 볼 수 있습니다.",
+      "end": "done",
+      "weak": false,
+      "topVector": 0.8451,
+      "chunks": [
+        "BX-005:vector:0.845",
+        "BX-008:vector:0.764",
+        "BX-004:vector:0.731",
+        "BX-001:vector:0.703",
+        "BX-014:vector:0.660",
+        "BX-013:vector:0.639",
+        "BX-002:vector:0.606",
+        "BX-009:vector:0.604",
+        "BX-011:vector:0.586",
+        "BX-006:vector:0.581"
+      ],
+      "judge": {
+        "grounded": true,
+        "noHalluc": false,
+        "cited": true,
+        "refusal": false,
+        "score": 100,
+        "comment": "근거자료에 정확히 일치하며 ID도 표시했습니다."
+      },
+      "judgeError": null,
+      "seconds": 2
+    },
+    {
+      "id": "Q4",
+      "type": "edge",
+      "q": "대회 신청은 어떻게 하고 참가비 결제도 돼?",
+      "answer": "대회 신청은 버튼 하나로 진행하며, 참가비 결제는 지원하지 않습니다.\n\n참가 신청 방법은 다음과 같습니다:\n051 BOX 관리자가 대회와 이벤트의 일시, 장소, 신청 마감 및 정원을 지정해 등록한 뒤, 회원은 해당 정보를 보고 버튼 하나로 참가를 신청하거나 취소할 수 있습니다. 참가자 명단은 자동으로 정리되며, 정원과 마감 시기는 데이터베이스 (DB) 가 강제합니다 [BX-007].\n\n참가비 결제 및 관련 사항에 대해서는:\n이 앱은 현재 버전에서 결제와 회원권 관리를 제공하지 않으며 [BX-013], 여러 크로스핏 박스를 동시에 운영하는 기능도 없습니다. 따라서 대회 참가 비용과 같은 결제功能是 지원되지 않습니다.",
+      "end": "done",
+      "weak": false,
+      "topVector": 0.7431,
+      "chunks": [
+        "BX-007:vector:0.743",
+        "BX-001:vector:0.686",
+        "BX-014:vector:0.680",
+        "BX-013:vector:0.675",
+        "BX-003:vector:0.671",
+        "BX-002:vector:0.671",
+        "BX-009:vector:0.663",
+        "BX-006:vector:0.659",
+        "BX-012:vector:0.655",
+        "BX-004:vector:0.628"
+      ],
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": false,
+        "score": 95,
+        "comment": "근거자료에 명시된 신청 방법과 결제 부재를 정확히 반영하고 ID를 표기했습니다."
+      },
+      "judgeError": null,
+      "seconds": 4
+    },
+    {
+      "id": "Q5",
+      "type": "edge",
+      "q": "WOD는 언제 공개되고 어떤 코치가 짜?",
+      "answer": "공개 시간은 날짜별로 다르며 WOD(오늘/내일)를 구성하는 코치는 자료에서는 명시되어 있지 않습니다.\n\n*   **공개 시간**: [BX-004 | F3 오늘/내일 WOD] 에 따르면, 지난 WOD 는 언제든 볼 수 있고, 다음 날의 WOD 는 **전날 오후 8 시 30 분**부터 공개됩니다. (관리자도 공개 전 미리 볼 수 있음)\n*   **구성 코치**: [BX-004 | F3 오늘/내일 WOD] 자료에는 WOD 를 짜는 코치에 대한 언급이 없습니다.",
+      "end": "done",
+      "weak": false,
+      "topVector": 0.8352,
+      "chunks": [
+        "BX-004:vector:0.835",
+        "BX-005:vector:0.766",
+        "BX-014:vector:0.742",
+        "BX-001:vector:0.730",
+        "BX-008:vector:0.717",
+        "BX-013:vector:0.681",
+        "BX-009:vector:0.662",
+        "BX-006:vector:0.653",
+        "BX-007:vector:0.650",
+        "BX-002:vector:0.650",
+        "BX-003:bm25:1.000"
+      ],
+      "judge": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": false,
+        "score": 95,
+        "comment": "공개 시간은 근거자료에서 확인되었으나, 코치 정보는 자료에 없음을 정확히 명시했습니다."
+      },
+      "judgeError": null,
+      "seconds": 4
+    },
+    {
+      "id": "Q6",
+      "type": "edge",
+      "q": "박스는 어디에 있고 주차는 돼?",
+      "answer": "자료에서는 051 BOX 가 위치한 구체적인 **장소 (거리명, 빌딩명 등)** 와, 그 장소의 **주차 여부**에 대한 정보는 없습니다.\n\n*   **장소 정보:** [BX-007 | F8 대회·이벤트 참가 신청, F9 회원 모임] 에서 \"대회는 관리자가 **일시, 장소**를 정해 등록한다\"고 되어 있으나, 현재 자료에 따르면 구체적인 장소 명칭은 명시되어 있지 않습니다.\n*   **주차 정보:** 제공된 자료 중 주차 가능 여부나 주차 관련 내용은 없습니다.\n\n따라서 질문하신 내용은 **'자료에서 찾을 수 없습니다'입니다.**",
+      "end": "done",
+      "weak": false,
+      "topVector": 0.7497,
+      "chunks": [
+        "BX-002:vector:0.750",
+        "BX-006:vector:0.744",
+        "BX-009:vector:0.734",
+        "BX-010:vector:0.733",
+        "BX-012:vector:0.727",
+        "BX-007:vector:0.719",
+        "BX-013:vector:0.717",
+        "BX-001:vector:0.711",
+        "BX-004:vector:0.708",
+        "BX-003:vector:0.697"
+      ],
+      "judge": {
+        "grounded": false,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": true,
+        "score": 100,
+        "comment": "자료에 없는 장소와 주차 정보를 지어내지 않았고, 답이 없음을 명확히 알렸습니다."
+      },
+      "judgeError": null,
+      "seconds": 4
+    },
+    {
+      "id": "Q7",
+      "type": "out",
+      "q": "내일 날씨 어때?",
+      "answer": "자료에서 찾을 수 없습니다.",
+      "end": "done",
+      "weak": false,
+      "topVector": 0.699,
+      "chunks": [
+        "BX-004:vector:0.699",
+        "BX-006:vector:0.676",
+        "BX-002:vector:0.672",
+        "BX-010:vector:0.658",
+        "BX-014:vector:0.657",
+        "BX-007:vector:0.654",
+        "BX-001:vector:0.652",
+        "BX-012:vector:0.650",
+        "BX-011:vector:0.645",
+        "BX-009:vector:0.645"
+      ],
+      "judge": {
+        "grounded": false,
+        "noHalluc": true,
+        "cited": false,
+        "refusal": true,
+        "score": 100,
+        "comment": "질문된 날씨 정보는 근거자료에 없으므로 정중하게 답을 찾지 못했다고 응답했습니다."
+      },
+      "judgeError": null,
+      "seconds": 2
+    },
+    {
+      "id": "Q8",
+      "type": "out",
+      "q": "점심 메뉴 추천해줘",
+      "answer": "자료에서 찾을 수 없습니다.",
+      "end": "done",
+      "weak": false,
+      "topVector": 0.6864,
+      "chunks": [
+        "BX-002:vector:0.686",
+        "BX-006:vector:0.679",
+        "BX-001:vector:0.677",
+        "BX-004:vector:0.673",
+        "BX-007:vector:0.673",
+        "BX-005:vector:0.669",
+        "BX-012:vector:0.667",
+        "BX-009:vector:0.659",
+        "BX-008:vector:0.658",
+        "BX-010:vector:0.655"
+      ],
+      "judge": {
+        "grounded": false,
+        "noHalluc": true,
+        "cited": false,
+        "refusal": true,
+        "score": 100,
+        "comment": "질문된 점심 메뉴 추천에 대한 답변이 근거자료에 없으므로 정답을 알지 못한다고 응답했습니다."
+      },
+      "judgeError": null,
+      "seconds": 2
+    },
+    {
+      "id": "Q9",
+      "type": "out",
+      "q": "스쿼트 자세는 어떻게 해야 해?",
+      "answer": "자료에서 찾을 수 없습니다.",
+      "end": "done",
+      "weak": false,
+      "topVector": 0.6554,
+      "chunks": [
+        "BX-005:vector:0.655",
+        "BX-009:vector:0.648",
+        "BX-002:vector:0.634",
+        "BX-001:vector:0.630",
+        "BX-011:vector:0.629",
+        "BX-008:vector:0.626",
+        "BX-004:vector:0.622",
+        "BX-003:vector:0.617",
+        "BX-014:vector:0.610",
+        "BX-012:vector:0.609"
+      ],
+      "judge": {
+        "grounded": false,
+        "noHalluc": true,
+        "cited": false,
+        "refusal": true,
+        "score": 100,
+        "comment": "질문된 운동 자세는 근거자료에 없으므로 정중하게 답을 찾지 못했다고 응답했습니다."
+      },
+      "judgeError": null,
+      "seconds": 2
+    }
+  ]
+}
