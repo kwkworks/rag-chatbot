@@ -30,7 +30,7 @@ export default function Demo() {
   return (
     <>
       <div className="notice rec">
-        💡 <b>서버 없이 바로 볼 수 있는 자주 묻는 질문 9개</b>입니다. 질문을 누르면 답변·출처·자동 판정이 나옵니다.
+        💡 <b>서버 없이 바로 볼 수 있는 자주 묻는 질문 9개</b>입니다. 질문을 누르면 답변·출처·자동 판정이 나옵니다.{" "}
         {data.recordedAt}에 로컬({data.model})에서 미리 돌려 저장한 결과이며, 지금 새로 생성한 답은 아닙니다. 내 질문을 하려면 "직접 질문" 탭을 쓰세요.
       </div>
       <div className="qpicker">
