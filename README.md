@@ -43,9 +43,14 @@
    Ollama를 완전히 종료했다가 다시 실행합니다. Chrome이 로컬 네트워크 접근을 물으면 허용하세요.
 3. 앱 첫 화면의 주소는 `http://localhost:11434/v1`, 키는 아무 값(예: `local`), 모델명은 위 두 개입니다. "연결 확인"에서 "모델 확인 완료"가 나오면 질문하세요.
 4. 처음 질문할 때 모델 로딩에 1~2분 걸릴 수 있습니다(이후 질문당 수 초).
+5. **다 쓴 뒤에는 설정을 지우세요.** `OLLAMA_ORIGINS`를 켜 두면 이 챗봇뿐 아니라 `kwkworks.github.io` 아래의 모든 페이지가 내 PC의 Ollama를 부를 수 있습니다(모델 받기·지우기 기능 포함). PowerShell에서 아래를 실행하고 Ollama를 완전히 종료했다가 다시 켭니다.
+   ```powershell
+   [Environment]::SetEnvironmentVariable("OLLAMA_ORIGINS", $null, "User")
+   ```
 
 ## 실행 방법 B: Gemini (내 API 키)
 1. 직접 질문 탭 → 서버 종류에서 **Gemini**를 고르고 [Google AI Studio](https://aistudio.google.com/apikey)에서 받은 본인 키를 입력합니다. 키는 저장하지 않으며 이 브라우저에서 Google 서버로만 전송됩니다.
+   **개인정보(이름, 연락처, 건강 정보 등)는 질문에 넣지 마세요.** 질문과 문서가 Google로 전송되며, 무료 등급에서는 입력 내용이 Google 서비스 개선에 쓰일 수 있습니다(Google 약관).
 2. "연결 확인"을 누르면 문서 14개를 Gemini 임베딩 모델로 다시 임베딩합니다(질문과 문서는 같은 모델이어야 하므로).
 3. 주의: 모델명(`gemini-2.5-flash`, `gemini-embedding-001`)은 코드에 넣은 기본값이며 **이 환경에서 실제 키로 시험하지 못했습니다**(미검증). 연결 확인에서 "모델 없음"이 나오면 모델명 칸을 목록에 있는 이름으로 바꾸세요.
    근거 약함 기준(0.75)은 embeddinggemma-2 기준이라 Gemini 임베딩에는 맞지 않을 수 있어 칸에서 바꿀 수 있게 했습니다.

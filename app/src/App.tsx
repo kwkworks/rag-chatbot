@@ -202,6 +202,11 @@ export default function App() {
               </label>
             </div>
             {preset === "gemini" && (
+              <div className="notice warn">
+                개인정보(이름, 연락처, 건강 정보 등)는 질문에 넣지 마세요. 질문이 Google로 전송되고, 무료 등급에서는 입력 내용이 Google 서비스 개선에 쓰일 수 있습니다.
+              </div>
+            )}
+            {preset === "gemini" && (
               <p className="muted">
                 Gemini는 방문자가 자기 키를 넣는 확장 모드입니다. 키는 저장하지 않고 이 브라우저에서 Google 서버로만 전송됩니다.
                 키 발급: aistudio.google.com/apikey. 문서를 Gemini 임베딩으로 다시 계산하며, 유사도 기준(0.75)은 이 모델에 맞게 보정하지 않았습니다.
