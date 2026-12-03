@@ -170,13 +170,21 @@ export default function App() {
       </header>
 
       <div className="tabs">
-        <button className={tab === "demo" ? "on" : ""} onClick={() => setTab("demo")}>📼 녹화 데모 · 바로 보기</button>
-        <button className={tab === "live" ? "on" : ""} onClick={() => setTab("live")}>💬 직접 질문 · 서버 필요</button>
+        <button className={tab === "demo" ? "on" : ""} onClick={() => setTab("demo")}>📼 녹화 데모<span className="hint"> · 바로 보기</span></button>
+        <button className={tab === "live" ? "on" : ""} onClick={() => setTab("live")}>💬 직접 질문<span className="hint"> · 서버 필요</span></button>
       </div>
 
       {tab === "demo" && <Demo />}
       {tab === "live" && (
         <>
+          <div className="ask-title">무엇이 궁금하세요?</div>
+          <div className="askbox">
+            <input className="q" autoFocus placeholder="여기에 질문을 입력하세요  예) 가입하면 바로 쓸 수 있어?" value={question}
+              onChange={(e) => setQuestion(e.target.value)} onKeyDown={(e) => e.key === "Enter" && ask()} />
+            <button className="primary" onClick={ask} disabled={stage !== "idle" || !docs.length || !!embedding}>질문하기</button>
+            <button onClick={() => abortRef.current?.abort()} disabled={stage !== "generating"}>중지</button>
+          </div>
+          {!conn?.ok && <div className="muted ask-hint">먼저 아래 "서버 연결"에서 연결을 확인하세요. 서버가 없으면 위쪽 "녹화 데모" 탭을 보세요.</div>}
           <details className="settings" open={!conn?.ok}>
             <summary>
               서버 연결 <span className={conn?.ok ? "ok" : conn ? "bad" : "muted"}>{connLabel}</span>
@@ -221,12 +229,6 @@ export default function App() {
             </div>
           </details>
 
-          <div className="askbox">
-            <input className="q" placeholder="무엇이든 물어보세요  예) 가입하면 바로 쓸 수 있어?" value={question}
-              onChange={(e) => setQuestion(e.target.value)} onKeyDown={(e) => e.key === "Enter" && ask()} />
-            <button className="primary" onClick={ask} disabled={stage !== "idle" || !docs.length || !!embedding}>질문하기</button>
-            <button onClick={() => abortRef.current?.abort()} disabled={stage !== "generating"}>중지</button>
-          </div>
           {error && (
             <div className="notice bad-box">{error} <button onClick={ask}>재시도</button></div>
           )}

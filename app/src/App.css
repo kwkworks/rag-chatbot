@@ -71,3 +71,33 @@ input, select { padding: 8px 10px; border: 1px solid #b8bec9; border-radius: 8px
 .json-actions { flex-basis: 100%; }
 .json-actions summary { cursor: pointer; color: var(--muted); }
 .feedback { margin-top: 12px; font-size: 0.9rem; }
+
+.ask-title { font-weight: 700; font-size: 1.05rem; margin: 4px 2px 8px; }
+.askbox { padding: 10px; background: #fff; border: 2px solid var(--brand); border-radius: 14px; margin-bottom: 8px; }
+.askbox .q { border: none; outline: none; background: transparent; }
+.ask-hint { margin: 0 4px 10px; }
+.settings { margin-top: 10px; }
+
+/* 한글은 낱말 단위로 줄바꿈 (낱말 중간에서 끊기지 않게) */
+.app { word-break: keep-all; overflow-wrap: break-word; }
+.notice, .source summary, .judge-bar { word-break: keep-all; overflow-wrap: break-word; }
+
+/* 모바일 */
+@media (max-width: 520px) {
+  .app { padding: 16px 12px 48px; }
+  header h1 { font-size: 1.4rem; }
+  .intro { font-size: 0.92rem; }
+  .tabs button { padding: 10px 6px; font-size: 0.92rem; }
+  .hint { display: none; }
+  .notice { font-size: 0.88rem; }
+  .qbtn { width: 100%; }
+  .askbox { flex-wrap: wrap; gap: 6px; }
+  .askbox .q { flex-basis: 100%; font-size: 1rem; padding: 8px 6px; }
+  .askbox button { flex: 1; padding: 10px; }
+  .settings label { min-width: 100%; }
+  .answer-card { padding: 14px 14px; }
+  .md { font-size: 1.02rem; line-height: 1.7; }
+  .source .meta { margin-left: 0; flex-basis: 100%; }
+  .judge-bar { padding: 10px; }
+  .feedback button { margin-top: 4px; }
+}
